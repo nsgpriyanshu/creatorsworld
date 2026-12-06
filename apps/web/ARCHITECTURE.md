@@ -25,7 +25,8 @@ Migrated feature slices:
 
 - `features/service/components` contains service-page sections and the currently disabled testimonial component.
 - `features/service/data` contains service-specific FAQs, pricing, showcase, testimonials, and offering content.
-- `app/service/page.tsx` composes those components; it does not own service presentation or content.
+- `features/service/components/pricing-preview.tsx` presents a concise Web Development pricing overview, while `pricing-comparison.tsx` contains the Web Development and Web Care comparison tables on `/service/pricing`.
+- `app/service/page.tsx` composes service sections; `app/service/pricing/page.tsx` composes the pricing comparison route.
 - `features/product/components` contains the product catalog and item detail UI.
 - `features/product/data/products.ts` owns the product catalog data and type.
 - Product routes and `app/sitemap.ts` consume product data from the feature.

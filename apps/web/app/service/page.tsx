@@ -1,6 +1,6 @@
 import BookCallCta from "../../features/service/components/book-a-call";
 import FAQ from "../../features/service/components/faq";
-import Pricing from "../../features/service/components/pricing";
+import PricingPreview from "../../features/service/components/pricing-preview";
 import ServiceHero from "../../features/service/components/service-hero";
 import Showcase from "../../features/service/components/showcase";
 import WhatYouGet from "../../features/service/components/what-you-get";
@@ -12,7 +12,7 @@ const ServicePage = () => {
         <ServiceHero />
       </section>
       <section className="w-full">
-        <Pricing />
+        <PricingPreview />
       </section>
       <section className="w-full">
         <WhatYouGet />

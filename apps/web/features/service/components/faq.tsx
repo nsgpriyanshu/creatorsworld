@@ -36,10 +36,16 @@ const FAQ = () => {
             <AnimationContainer animation="fadeDown">
               <Badge
                 variant="outline"
-                className="group inline-flex items-center gap-2 border-border bg-background/70 px-3 py-1 md:px-4 md:py-1.5 backdrop-blur text-xs md:text-sm"
+                className="group relative inline-flex items-center gap-2 overflow-hidden border-border bg-background/70 px-3 py-1 text-xs backdrop-blur-md md:px-4 md:py-1.5 md:text-sm"
               >
-                <FileQuestion className="h-4 w-4 transition-transform duration-300 group-hover:rotate-12" />
-                FAQs
+                <span className="pointer-events-none absolute inset-0 translate-x-[-120%] bg-linear-to-r from-transparent via-muted/40 to-transparent transition-transform duration-700 group-hover:translate-x-[120%]" />
+                <FileQuestion
+                  aria-hidden="true"
+                  className="h-4 w-4 text-muted-foreground transition-transform duration-300 group-hover:rotate-12"
+                />
+                <span className="bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                  FAQs
+                </span>
               </Badge>
             </AnimationContainer>
           </div>

@@ -1,4 +1,4 @@
-export const PRICING_PLANS = [
+export const WEB_DEVELOPMENT_PLANS = [
   {
     id: "base",
     name: "Base",
@@ -140,6 +140,61 @@ export const PRICING_PLANS = [
     ],
 
     highlighted: true,
+  },
+] as const;
+
+export const WEB_CARE_PLANS = [
+  {
+    id: "base",
+    name: "Base",
+    price: "₹699/month",
+    usdEstimate: "$8.39 USD/month",
+    description: "Essential website monitoring and routine technical checks.",
+    features: [
+      "Automated website uptime monitoring",
+      "Monthly website health inspection",
+      "SSL and domain expiry alerts",
+      "Basic error monitoring",
+    ],
+  },
+  {
+    id: "pro",
+    name: "Pro",
+    price: "₹1,499/month",
+    usdEstimate: "$17.99 USD/month",
+    recommended: true,
+    description:
+      "Complete routine maintenance and technical assistance for growing businesses.",
+    features: [
+      "Everything included in Base",
+      "Weekly website health checks",
+      "Automated backup verification",
+      "Dependency and security checks",
+      "Minor bug fixes",
+      "Up to 2 hours of maintenance work per month",
+      "Basic performance optimization",
+      "Priority technical support",
+      "Monthly maintenance report (available on request)",
+    ],
+  },
+  {
+    id: "pro-max",
+    name: "Pro Max",
+    price: "₹3,499/month",
+    usdEstimate: "$39.99 USD/month",
+    description:
+      "Advanced technical management for businesses requiring more frequent attention.",
+    features: [
+      "Everything included in Pro",
+      "More frequent monitoring and reviews",
+      "Up to 5 hours of maintenance work per month",
+      "Advanced troubleshooting",
+      "Performance and technical SEO audits",
+      "Deployment assistance",
+      "Minor content updates",
+      "Priority incident handling",
+      "Monthly maintenance report (available on request)",
+    ],
   },
 ] as const;
 

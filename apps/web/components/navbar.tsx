@@ -26,6 +26,24 @@ const ICON_MAP: Record<string, React.ComponentType<{ size: number }>> = {
   Mail,
 };
 
+function isNavigationLinkActive(pathname: string, href: string) {
+  if (pathname === href) {
+    return true;
+  }
+
+  if (href === "/" || !pathname.startsWith(`${href}/`)) {
+    return false;
+  }
+
+  const hasActiveChild = NAV_LINKS.some(
+    (link) =>
+      link.link.startsWith(`${href}/`) &&
+      (pathname === link.link || pathname.startsWith(`${link.link}/`)),
+  );
+
+  return !hasActiveChild;
+}
+
 /* ---------------------------------------------
    Animated Hamburger (Minimal)
 ---------------------------------------------- */
@@ -130,9 +148,7 @@ const Navbar = () => {
           >
             <AnimatePresence>
               {NAV_LINKS.map((link, index) => {
-                const isActive =
-                  pathname === link.link ||
-                  (link.link !== "/" && pathname.startsWith(`${link.link}/`));
+                const isActive = isNavigationLinkActive(pathname, link.link);
                 const IconComponent = ICON_MAP[link.icon];
 
                 return (
@@ -244,9 +260,7 @@ const Navbar = () => {
                 className="mt-3 flex flex-col gap-1"
               >
                 {NAV_LINKS.map((link, idx) => {
-                  const isActive =
-                    pathname === link.link ||
-                    (link.link !== "/" && pathname.startsWith(`${link.link}/`));
+                  const isActive = isNavigationLinkActive(pathname, link.link);
                   const Icon = ICON_MAP[link.icon];
 
                   return (
