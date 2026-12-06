@@ -9,7 +9,7 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { Package, Cog, BookMarked, Mail, PhoneCall } from "lucide-react";
+import { BookMarked, Cog, Mail, Package, PhoneCall } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";

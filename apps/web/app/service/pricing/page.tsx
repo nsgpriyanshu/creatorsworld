@@ -21,7 +21,7 @@ export const metadata: Metadata = createMetadata({
 
 export default function ServicePricingPage() {
   return (
-    <div className="relative flex w-full flex-col overflow-x-hidden">
+    <div className="relative flex w-full flex-col overflow-x-clip">
       <PricingComparison />
     </div>
   );
