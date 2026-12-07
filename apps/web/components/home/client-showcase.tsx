@@ -1,7 +1,8 @@
+import Image from "next/image";
 import { Marquee } from "@repo/ui/components/ui/marquee";
 
 export function ClientShowcase() {
-  const companies = ["Prisim Paddle Kyaking", "Coming Soon", "Coming Soon"];
+  const companies = ["Prism Paddle Kayaking", "Coming Soon", "Coming Soon"];
 
   return (
     <section
@@ -41,11 +42,32 @@ export function ClientShowcase() {
           {companies.map((company, index) => (
             <div
               key={company}
-              className="flex h-20 w-48 items-center justify-between rounded-md border border-border/70 bg-background/50 px-5"
+              className={`flex h-24 items-center justify-between px-3 ${
+                index === 0 ? "w-56" : "w-48"
+              }`}
             >
-              <span className="text-lg font-semibold tracking-tight text-foreground/80">
-                {company}
-              </span>
+              {index === 0 ? (
+                <>
+                  <Image
+                    src="/shipped/prism_paddle_kayaking_black.png"
+                    alt=""
+                    width={160}
+                    height={64}
+                    className="h-20 w-20 object-contain dark:hidden"
+                  />
+                  <Image
+                    src="/shipped/prism_paddle_kayaking_white.png"
+                    alt=""
+                    width={160}
+                    height={64}
+                    className="hidden h-20 w-20 object-contain dark:block"
+                  />
+                </>
+              ) : (
+                <span className="text-lg font-semibold tracking-tight text-foreground/80">
+                  {company}
+                </span>
+              )}
               <span className="font-mono text-[10px] text-muted-foreground">
                 0{index + 1}
               </span>
