@@ -1,6 +1,6 @@
 "use client";
 
-import { Button } from "@repo/ui/components/ui/button";
+// import { Button } from "@repo/ui/components/ui/button";
 import { NAV_LINKS } from "../constants/nav_links";
 import { useClickOutside } from "@repo/ui/hooks/use-click-outside";
 import {
@@ -9,7 +9,8 @@ import {
   useMotionValueEvent,
   useScroll,
 } from "framer-motion";
-import { BookMarked, Cog, Mail, Package, PhoneCall } from "lucide-react";
+import { BookMarked, Cog, Mail, Package } from "lucide-react";
+// import { PhoneCall } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
@@ -183,6 +184,7 @@ const Navbar = () => {
           <div className="flex items-center gap-3">
             <ModeToggle />
 
+            {/*
             <Button
               nativeButton={false}
               size="sm"
@@ -193,6 +195,7 @@ const Navbar = () => {
               <PhoneCall className="h-4 w-4" />
               Book a Call
             </Button>
+            */}
           </div>
         </Wrapper>
       </motion.div>
@@ -229,6 +232,7 @@ const Navbar = () => {
           <div className="flex items-center gap-3">
             <ModeToggle />
 
+            {/*
             <Button
               nativeButton={false}
               size="sm"
@@ -239,6 +243,7 @@ const Navbar = () => {
               <PhoneCall className="h-4 w-4" />
               Book a Call
             </Button>
+            */}
 
             <HamburgerButton open={open} onClick={() => setOpen(!open)} />
           </div>

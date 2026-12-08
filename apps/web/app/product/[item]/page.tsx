@@ -87,7 +87,14 @@ const ItemPage = async ({ params }: ItemPageProps) => {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
       />
       <section className="w-full">
-        <ItemDetails {...product} />
+        <ItemDetails
+          slug={product.slug}
+          title={product.title}
+          highlight={product.highlight}
+          description={product.description}
+          price={product.price}
+          image={product.image}
+        />
       </section>
     </div>
   );

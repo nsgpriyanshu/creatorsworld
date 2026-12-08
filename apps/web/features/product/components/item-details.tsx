@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Package2 } from "lucide-react";
+import { Package2 } from "lucide-react";
 
 import Wrapper from "../../../components/global/wrapper";
 import AnimationContainer from "../../../components/global/animation-container";
@@ -21,7 +21,6 @@ export type ItemDetailsProps = {
     dark: string;
     alt: string;
   };
-  discordLink: string;
 };
 
 const ItemDetails = ({
@@ -31,7 +30,6 @@ const ItemDetails = ({
   description,
   price,
   image,
-  discordLink,
 }: ItemDetailsProps) => {
   return (
     <Wrapper className="relative overflow-x-hidden pt-24 pb-12 md:pt-24 md:pb-16">
@@ -99,21 +97,6 @@ const ItemDetails = ({
                     Buy Now
                   </Button>
 
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="group rounded-md border border-border"
-                    render={
-                      <Link
-                        href={discordLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      />
-                    }
-                  >
-                    Discord
-                    <ArrowRight className="ml-2 h-4 w-4 transition-transform group-hover:translate-x-1" />
-                  </Button>
                 </div>
               </div>
             </AnimationContainer>

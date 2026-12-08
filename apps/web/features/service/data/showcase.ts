@@ -12,4 +12,10 @@ export const SHOWCASE: ShowcaseItem[] = [
     image: "/showcase/portfolio.png",
     category: "Portfolio & Personal Brand",
   },
+  {
+    name: "Prism Paddle Kayaking",
+    url: "https://prismpaddlekayaking.vercel.app",
+    image: "/showcase/prism_paddle_kayaking.png",
+    category: "Tourism & Travel",
+  },
 ];
