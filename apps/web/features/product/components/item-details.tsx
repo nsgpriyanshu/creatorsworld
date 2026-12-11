@@ -96,7 +96,6 @@ const ItemDetails = ({
                   >
                     Buy Now
                   </Button>
-
                 </div>
               </div>
             </AnimationContainer>

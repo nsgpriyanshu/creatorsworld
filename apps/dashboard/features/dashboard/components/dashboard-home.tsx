@@ -1,82 +1,51 @@
-import Image from "next/image";
+import { Badge } from "@repo/ui/components/ui/badge";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@repo/ui/components/ui/card";
+import { SignOutButton } from "../../auth/components/sign-out-button";
+import { ThemeToggle } from "../../auth/components/theme-toggle";
 
-import { Button } from "@repo/ui/components/ui/button";
+type DashboardHomeProps = {
+  email: string;
+  name: string | null;
+};
 
-export default function DashboardHome() {
+export default function DashboardHome({ email, name }: DashboardHomeProps) {
   return (
-    <div className="flex flex-1 flex-col items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex w-full max-w-3xl flex-1 flex-col items-center justify-between bg-white px-16 py-32 dark:bg-black sm:items-start">
-        <Image
-          className="h-5 w-[100px] dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <Button
-            nativeButton={false}
-            render={
-              <a
-                href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-            className="w-full md:w-[158px]"
-          >
-            <Image
-              className="h-[14px] w-4 dark:invert"
-              src="/vercel.svg"
-              alt=""
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </Button>
-          <Button
-            nativeButton={false}
-            variant="outline"
-            render={
-              <a
-                href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-                target="_blank"
-                rel="noopener noreferrer"
-              />
-            }
-            className="w-full md:w-[158px]"
-          >
-            Documentation
-          </Button>
-        </div>
-      </main>
-    </div>
+    <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
+      <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
+        <header className="flex flex-wrap items-center justify-between gap-4 border-b border-dashed border-border pb-6">
+          <div>
+            <p className="text-sm font-semibold">Creator&apos;s World</p>
+            <p className="mt-1 text-sm text-muted-foreground">Dashboard</p>
+          </div>
+          <div className="flex items-center gap-2">
+            <ThemeToggle />
+            <SignOutButton />
+          </div>
+        </header>
+
+        <Card className="border border-border/70 shadow-sm">
+          <CardHeader>
+            <Badge className="w-fit" variant="outline">
+              Workspace connected
+            </Badge>
+            <CardTitle className="font-sans text-3xl font-semibold tracking-tight">
+              Welcome{name ? `, ${name}` : " back"}
+            </CardTitle>
+            <CardDescription>
+              You&apos;re signed in and ready to continue.
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm text-muted-foreground">{email}</p>
+          </CardContent>
+        </Card>
+      </div>
+    </main>
   );
 }

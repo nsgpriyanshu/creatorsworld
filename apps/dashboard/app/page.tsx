@@ -1,5 +1,5 @@
-import DashboardHome from "../features/dashboard/components/dashboard-home";
+import { WelcomePage } from "../features/auth/components/welcome-page";
 
 export default function HomePage() {
-  return <DashboardHome />;
+  return <WelcomePage />;
 }

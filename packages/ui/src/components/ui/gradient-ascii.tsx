@@ -6,8 +6,6 @@ import {
   type CSSProperties,
   type HTMLAttributes,
 } from "react";
-import styles from "./gradient-ascii.module.css";
-
 export type GradientASCIIShape = "horizon" | "pinch" | "rise" | "eclipse";
 
 export type GradientASCIIClickEffect = "wave" | "burst" | "none";
@@ -1047,11 +1045,15 @@ const GradientASCII = ({
   return (
     <div
       ref={containerRef}
-      className={`${styles.container} ${className}`.trim()}
+      className={`relative h-full w-full overflow-hidden ${className}`.trim()}
       style={style}
       {...rest}
     >
-      <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+      <canvas
+        ref={canvasRef}
+        className="absolute inset-0 block h-full w-full"
+        aria-hidden="true"
+      />
     </div>
   );
 };

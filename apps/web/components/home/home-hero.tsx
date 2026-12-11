@@ -1,9 +1,9 @@
 import { Button } from "@repo/ui/components/ui/button";
 import { ArrowUpRight } from "lucide-react";
 import Link from "next/link";
+import GradientASCII from "@repo/ui/components/ui/gradient-ascii";
 
 import AnimationContainer from "../global/animation-container";
-import GradientASCII from "../global/gradient-ascii";
 
 export function HomeHero() {
   return (
