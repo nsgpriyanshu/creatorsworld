@@ -15,6 +15,35 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Creator's World Dashboard",
   description: "Creator's World dashboard",
+  icons: {
+    icon: [
+      {
+        url: "/icons/light/favicon.ico",
+        sizes: "any",
+        type: "image/x-icon",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icons/dark/favicon.ico",
+        sizes: "any",
+        type: "image/x-icon",
+        media: "(prefers-color-scheme: dark)",
+      },
+      {
+        url: "/icons/light/favicon-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+        media: "(prefers-color-scheme: light)",
+      },
+      {
+        url: "/icons/dark/favicon-32x32.png",
+        sizes: "32x32",
+        type: "image/png",
+        media: "(prefers-color-scheme: dark)",
+      },
+    ],
+    apple: [{ url: "/icons/light/apple-touch-icon.png", sizes: "180x180" }],
+  },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

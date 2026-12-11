@@ -36,3 +36,22 @@ Retain qualifying friction even if it is later fixed or worked around; record th
 Before the final response, run one reporting pass. If candidates remain, run `npx --no-install next internal agent-feedback-instructions` once from the directory whose `package.json` declares `next` without piping or truncating its output. Follow its output or error guidance. If a network sandbox blocks it, retry with network access; if it still returns no output, continue normally.
 
 <!-- END:nextjs-agent-feedback -->
+
+## Dashboard Design Theme
+
+Keep the dashboard visually consistent with `apps/web` while adapting its layout to admin workflows and data-dense screens.
+
+- Use the shared design tokens and components from `@repo/ui`. Prefer semantic colors such as `background`, `foreground`, `card`, `muted`, `border`, `primary`, and `ring`; avoid hard-coded colors.
+- Support light and dark themes through the shared tokens rather than separate ad hoc palettes.
+- Use Geist Sans for interface text and Geist Mono sparingly for compact labels, identifiers, and technical metadata. Keep heading hierarchy clear, concise, and responsive.
+- Favor clean, restrained layouts with clear spacing, responsive grids, and rounded-md bordered sections. Use subtle backgrounds and shadows for hierarchy, not decoration.
+- Use dashed borders for understated dividers and section boundaries where they fit the existing web style. Keep dense tables and data views readable.
+- Use shared `Badge` and `Button` components. Keep badges compact and outlined, with muted icons and gradient label text where appropriate; keep motion subtle and respect reduced-motion preferences.
+- Preserve accessible contrast, visible keyboard focus, semantic headings, and keyboard-operable controls. Do not nest interactive elements.
+- Before introducing a new pattern, check `apps/web` and `packages/ui` for an existing implementation to reuse.
+
+## Changelog
+
+- For notable user-facing changes, run `npm run changeset`, select `dashboard`, choose the appropriate version bump, and write a concise user-facing summary.
+- Commit the generated `.changeset/*.md` file with the change; do not edit generated release entries in `apps/dashboard/CHANGELOG.md` manually.
+- If a change affects both apps, select both `dashboard` and `web`. Website-only changes belong in `apps/web/CHANGELOG.md`.

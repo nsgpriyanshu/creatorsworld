@@ -44,3 +44,9 @@ Use these checks after meaningful app changes:
 - `npm --prefix apps/web run build`
 
 If build fails due to a locked `.next` file on Windows, clear the lock and rerun rather than changing code blindly.
+
+## Changelog
+
+- For notable user-facing changes, run `npm run changeset`, select `web`, choose the appropriate version bump, and write a concise user-facing summary.
+- Commit the generated `.changeset/*.md` file with the change; do not edit generated release entries in `apps/web/CHANGELOG.md` manually.
+- If a change affects both apps, select both `web` and `dashboard`. Dashboard-only changes belong in `apps/dashboard/CHANGELOG.md`.
