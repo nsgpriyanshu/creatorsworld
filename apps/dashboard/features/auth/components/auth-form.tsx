@@ -1,35 +1,30 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   ArrowRight,
-  Check,
   Eye,
   EyeOff,
   KeyRound,
+  LayoutDashboard,
   LoaderCircle,
   Mail,
   ShieldCheck,
-  Sparkles,
   UserRound,
+  UserRoundPlus,
 } from "lucide-react";
+import GradientASCII from "@repo/ui/components/ui/gradient-ascii";
 import { Badge } from "@repo/ui/components/ui/badge";
 import { Button } from "@repo/ui/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@repo/ui/components/ui/card";
 import { Input } from "@repo/ui/components/ui/input";
+import { toast } from "@repo/ui/components/ui/sonner";
+import { signInSchema, signUpSchema } from "../lib/auth-schema";
 import { createDashboardSupabaseBrowser } from "../lib/supabase-browser";
-import { ThemeToggle } from "./theme-toggle";
+import { ThemeToggle } from "../../../components/global/theme-toggle";
 
 type AuthMode = "sign-in" | "sign-up";
-type RegistrationRole = "creator" | "brand";
 
 type AuthFormProps = {
   mode: AuthMode;
@@ -41,22 +36,21 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
   const isSignUp = mode === "sign-up";
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [notice, setNotice] = useState<{
-    kind: "error" | "success";
-    message: string;
-  } | null>(
-    initialError
-      ? {
-          kind: "error",
-          message:
-            "That confirmation link is invalid or has expired. Try signing in again.",
-        }
-      : null,
-  );
+  const [fieldErrors, setFieldErrors] = useState<
+    Partial<Record<"name" | "email" | "password", string>>
+  >({});
+
+  useEffect(() => {
+    if (initialError) {
+      toast.error(
+        "That confirmation link is invalid or has expired. Try signing in again.",
+      );
+    }
+  }, [initialError]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    setNotice(null);
+    setFieldErrors({});
     setIsSubmitting(true);
 
     const formData = new FormData(event.currentTarget);
@@ -68,141 +62,190 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
 
       if (isSignUp) {
         const name = String(formData.get("name") ?? "").trim();
-        const role = String(formData.get("role") ?? "");
-
-        if (name.length < 2) {
-          setNotice({ kind: "error", message: "Enter your name to continue." });
-          return;
-        }
-
-        if (role !== "creator" && role !== "brand") {
-          setNotice({ kind: "error", message: "Choose a role to continue." });
-          return;
-        }
-
-        const registrationRole: RegistrationRole = role;
-        const { data, error } = await supabase.auth.signUp({
+        const validation = signUpSchema.safeParse({
+          name,
           email,
           password,
+        });
+
+        if (!validation.success) {
+          const errors = validation.error.flatten().fieldErrors;
+          setFieldErrors({
+            name: errors.name?.[0],
+            email: errors.email?.[0],
+            password: errors.password?.[0],
+          });
+          return;
+        }
+
+        const { data, error } = await supabase.auth.signUp({
+          email: validation.data.email,
+          password: validation.data.password,
           options: {
-            data: { name, role: registrationRole },
+            data: {
+              name: validation.data.name,
+            },
             emailRedirectTo: `${window.location.origin}/auth/callback`,
           },
         });
 
         if (error) {
-          setNotice({ kind: "error", message: error.message });
+          toast.error(error.message);
           return;
         }
 
         if (data.session) {
+          toast.success("Your account is ready.");
           router.replace("/dashboard");
           router.refresh();
           return;
         }
 
-        setNotice({
-          kind: "success",
-          message:
-            "Check your inbox for a confirmation link to finish creating your account.",
+        toast.success(
+          "Check your inbox for a confirmation link. After confirming, ask the workspace owner to assign your staff role before signing in.",
+        );
+        return;
+      }
+
+      const validation = signInSchema.safeParse({ email, password });
+
+      if (!validation.success) {
+        const errors = validation.error.flatten().fieldErrors;
+        setFieldErrors({
+          email: errors.email?.[0],
+          password: errors.password?.[0],
         });
         return;
       }
 
       const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password,
+        email: validation.data.email,
+        password: validation.data.password,
       });
 
       if (error) {
-        setNotice({ kind: "error", message: error.message });
+        toast.error(error.message);
         return;
       }
 
+      toast.success("Welcome back.");
       router.replace("/dashboard");
       router.refresh();
     } catch (error) {
-      setNotice({
-        kind: "error",
-        message:
-          error instanceof Error
-            ? error.message
-            : "Something went wrong. Please try again.",
-      });
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Something went wrong. Please try again.",
+      );
     } finally {
       setIsSubmitting(false);
     }
   }
 
   return (
-    <main className="relative min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
-      <div className="absolute right-4 top-4 z-10 sm:right-6 lg:right-8">
+    <main className="relative min-h-screen overflow-hidden bg-background px-4 py-10 text-foreground sm:px-6 md:py-14">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 -z-10 opacity-25"
+      >
+        <div className="h-full w-full bg-[linear-gradient(to_right,var(--border)_1px,transparent_1px),linear-gradient(to_bottom,var(--border)_1px,transparent_1px)] bg-[size:64px_64px]" />
+      </div>
+      <div className="absolute right-4 top-4 z-20 sm:right-6 sm:top-6">
         <ThemeToggle />
       </div>
-      <div className="mx-auto grid min-h-[calc(100vh-4rem)] w-full max-w-6xl items-center gap-8 lg:grid-cols-[1fr_0.85fr] lg:gap-16">
-        <section className="hidden min-h-[620px] flex-col justify-between rounded-3xl bg-primary p-10 text-primary-foreground lg:flex">
-          <div className="flex items-center gap-3">
-            <div className="flex size-11 items-center justify-center rounded-2xl bg-primary-foreground/10">
-              <Sparkles aria-hidden="true" className="size-5" />
-            </div>
-            <span className="text-sm font-semibold tracking-wide">
-              Creator&apos;s World
+      <section className="mx-auto mt-10 w-full max-w-6xl overflow-hidden rounded-md border border-border sm:mt-8">
+        <div className="flex justify-center border-b border-dashed border-border p-4">
+          <Badge
+            className="group relative overflow-hidden border-border bg-background/70 px-3 py-1 text-xs backdrop-blur-md md:px-4 md:py-1.5 md:text-sm"
+            variant="outline"
+          >
+            <span className="pointer-events-none absolute inset-0 translate-x-[-120%] bg-linear-to-r from-transparent via-muted/40 to-transparent transition-transform duration-700 group-hover:translate-x-[120%]" />
+            <span className="relative flex items-center gap-2">
+              {isSignUp ? (
+                <UserRoundPlus
+                  aria-hidden="true"
+                  className="size-4 text-muted-foreground"
+                />
+              ) : (
+                <LayoutDashboard
+                  aria-hidden="true"
+                  className="size-4 text-muted-foreground"
+                />
+              )}
+              <span className="bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                {isSignUp ? "Create an account" : "Dashboard access"}
+              </span>
             </span>
-          </div>
+          </Badge>
+        </div>
 
-          <div className="max-w-lg space-y-6">
-            <Badge
-              className="border-primary-foreground/20 bg-primary-foreground/10 text-primary-foreground"
-              variant="outline"
+        <div className="grid md:grid-cols-2">
+          <section className="relative flex min-h-[360px] flex-col justify-between overflow-hidden border-b border-dashed border-border px-6 py-8 sm:px-8 sm:py-10 md:min-h-[620px] md:border-b-0 md:border-r">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 opacity-80"
             >
-              <Sparkles aria-hidden="true" />
-              Made for the people who make
-            </Badge>
-            <h1 className="font-sans text-5xl font-semibold leading-[1.08] tracking-tight">
-              Make room for
-              <br />
-              what you create.
-            </h1>
-            <p className="max-w-md text-base leading-7 text-primary-foreground/70">
-              One thoughtful workspace to bring your creative work and
-              collaborations together.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 border-t border-dashed border-primary-foreground/20 pt-6 text-sm text-primary-foreground/70">
-            <ShieldCheck aria-hidden="true" className="size-4" />
-            Secure access to your Creator&apos;s World workspace
-          </div>
-        </section>
-
-        <section className="mx-auto w-full max-w-md">
-          <div className="mb-8 flex items-center justify-center gap-3 lg:hidden">
-            <span className="flex size-10 items-center justify-center rounded-2xl bg-primary text-primary-foreground">
-              <Sparkles aria-hidden="true" className="size-5" />
-            </span>
-            <span className="font-semibold">Creator&apos;s World</span>
-          </div>
-
-          <Card className="border border-border/70 shadow-xl shadow-foreground/[0.03]">
-            <CardHeader className="space-y-3 px-6 pb-2 pt-7 sm:px-8">
-              <Badge className="w-fit" variant="outline">
-                <KeyRound aria-hidden="true" />
-                Dashboard access
+              <GradientASCII
+                className="h-full w-full"
+                colors={["#1e3fd8", "#f6f8ff", "#a5d8ff", "#38bdf8"]}
+                shape="horizon"
+                characters=" =+xX0S8#@"
+                cellSize={18}
+                density={0.65}
+                speed={0.5}
+                mouseInteraction={false}
+                clickEffect="none"
+              />
+            </div>
+            <div className="relative z-10 flex items-center gap-2">
+              <Badge
+                className="group relative overflow-hidden border-border bg-background/70 px-3 py-1 text-xs backdrop-blur-md"
+                variant="outline"
+              >
+                <span className="pointer-events-none absolute inset-0 translate-x-[-120%] bg-linear-to-r from-transparent via-muted/40 to-transparent transition-transform duration-700 group-hover:translate-x-[120%]" />
+                <span className="relative flex items-center gap-2">
+                  <ShieldCheck className="size-4 text-muted-foreground" />
+                  <span className="bg-gradient-to-r from-foreground to-muted-foreground bg-clip-text text-transparent">
+                    Made for the people who make
+                  </span>
+                </span>
               </Badge>
-              <div className="space-y-1.5">
-                <CardTitle className="font-sans text-2xl font-semibold tracking-tight">
-                  {isSignUp ? "Create your account" : "Welcome back"}
-                </CardTitle>
-                <CardDescription className="text-sm leading-6">
-                  {isSignUp
-                    ? "Start building your workspace. It only takes a minute."
-                    : "Sign in to pick up where you left off."}
-                </CardDescription>
-              </div>
-            </CardHeader>
+            </div>
+            <div className="relative z-10 my-10 max-w-lg space-y-5">
+              <h1 className="text-balance text-4xl font-semibold leading-tight tracking-tight sm:text-5xl lg:text-6xl">
+                Make room for
+                <span className="block text-muted-foreground">
+                  what you create.
+                </span>
+              </h1>
+              <p className="max-w-md text-base leading-7 text-muted-foreground md:text-lg">
+                One thoughtful workspace to bring your creative work and
+                collaborations together.
+              </p>
+            </div>
+            <div className="relative z-10 flex items-center gap-2 border-t border-dashed border-border pt-5 text-sm text-muted-foreground">
+              <KeyRound aria-hidden="true" className="size-4 shrink-0" />
+              Secure access to your creative workspace
+            </div>
+          </section>
 
-            <CardContent className="px-6 pb-7 sm:px-8">
-              <form className="space-y-4" onSubmit={handleSubmit}>
+          <section className="flex flex-col">
+            <div className="border-b border-dashed border-border px-6 py-7 sm:px-8 sm:py-8">
+              <h2 className="font-sans text-2xl font-semibold tracking-tight sm:text-3xl">
+                {isSignUp ? "Join Creator's World" : "Welcome back"}
+              </h2>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">
+                {isSignUp
+                  ? "Create your account. A workspace owner assigns staff access."
+                  : "Sign in to pick up where you left off."}
+              </p>
+            </div>
+
+            <form
+              className="flex flex-1 flex-col gap-5 px-6 py-6 sm:px-8 sm:py-8"
+              noValidate
+              onSubmit={handleSubmit}
+            >
                 {isSignUp && (
                   <>
                     <div className="space-y-2">
@@ -215,36 +258,27 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
                           className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                         />
                         <Input
+                          aria-describedby={
+                            fieldErrors.name ? "name-error" : undefined
+                          }
+                          aria-invalid={Boolean(fieldErrors.name)}
                           autoComplete="name"
                           className="h-11 pl-10"
                           id="name"
-                          maxLength={80}
-                          minLength={2}
                           name="name"
-                          placeholder="Alex Morgan"
-                          required
+                          placeholder="Prakriti Lisaa"
                         />
                       </div>
+                      {fieldErrors.name && (
+                        <p
+                          className="text-xs text-destructive"
+                          id="name-error"
+                        >
+                          {fieldErrors.name}
+                        </p>
+                      )}
                     </div>
 
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium" htmlFor="role">
-                        I&apos;m joining as
-                      </label>
-                      <select
-                        className="h-11 w-full rounded-4xl border border-input bg-input/30 px-3.5 text-sm text-foreground outline-none transition-colors focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                        defaultValue=""
-                        id="role"
-                        name="role"
-                        required
-                      >
-                        <option disabled value="">
-                          Choose your role
-                        </option>
-                        <option value="creator">Creator</option>
-                        <option value="brand">Brand or business</option>
-                      </select>
-                    </div>
                   </>
                 )}
 
@@ -258,15 +292,23 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
                       className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                     />
                     <Input
+                      aria-describedby={
+                        fieldErrors.email ? "email-error" : undefined
+                      }
+                      aria-invalid={Boolean(fieldErrors.email)}
                       autoComplete="email"
                       className="h-11 pl-10"
                       id="email"
                       name="email"
-                      placeholder="you@example.com"
-                      required
+                      placeholder="prakritilisa@cw.com"
                       type="email"
                     />
                   </div>
+                  {fieldErrors.email && (
+                    <p className="text-xs text-destructive" id="email-error">
+                      {fieldErrors.email}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-2">
@@ -279,17 +321,23 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
                       className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                     />
                     <Input
+                      aria-describedby={
+                        fieldErrors.password
+                          ? "password-error"
+                          : isSignUp
+                            ? "password-hint"
+                            : undefined
+                      }
+                      aria-invalid={Boolean(fieldErrors.password)}
                       autoComplete={
                         isSignUp ? "new-password" : "current-password"
                       }
                       className="h-11 pl-10 pr-12"
                       id="password"
-                      minLength={isSignUp ? 8 : undefined}
                       name="password"
                       placeholder={
                         isSignUp ? "At least 8 characters" : "Your password"
                       }
-                      required
                       type={showPassword ? "text" : "password"}
                     />
                     <button
@@ -308,31 +356,19 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
                     </button>
                   </div>
                   {isSignUp && (
-                    <p className="text-xs text-muted-foreground">
+                    <p className="text-xs text-muted-foreground" id="password-hint">
                       Use at least 8 characters.
                     </p>
                   )}
+                  {fieldErrors.password && (
+                    <p
+                      className="text-xs text-destructive"
+                      id="password-error"
+                    >
+                      {fieldErrors.password}
+                    </p>
+                  )}
                 </div>
-
-                {notice && (
-                  <div
-                    aria-live="polite"
-                    className={
-                      notice.kind === "error"
-                        ? "rounded-xl border border-destructive/30 bg-destructive/5 px-3.5 py-3 text-sm text-destructive"
-                        : "flex gap-2 rounded-xl border border-border bg-muted/50 px-3.5 py-3 text-sm text-foreground"
-                    }
-                    role={notice.kind === "error" ? "alert" : "status"}
-                  >
-                    {notice.kind === "success" && (
-                      <Check
-                        aria-hidden="true"
-                        className="mt-0.5 size-4 shrink-0 text-muted-foreground"
-                      />
-                    )}
-                    <span>{notice.message}</span>
-                  </div>
-                )}
 
                 <Button
                   className="h-11 w-full rounded-4xl text-sm"
@@ -356,26 +392,25 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
                 </Button>
               </form>
 
-              <p className="mt-6 text-center text-sm text-muted-foreground">
-                {isSignUp
-                  ? "Already have an account?"
-                  : "New to Creator's World?"}{" "}
-                <Link
-                  className="font-medium text-foreground underline-offset-4 hover:underline"
-                  href={isSignUp ? "/sign-in" : "/sign-up"}
-                >
-                  {isSignUp ? "Sign in" : "Create an account"}
-                </Link>
-              </p>
-            </CardContent>
-          </Card>
-
-          <p className="mt-6 text-center text-xs leading-5 text-muted-foreground">
-            By continuing, you agree to use your workspace responsibly. Your
-            account details are protected by Supabase authentication.
-          </p>
-        </section>
-      </div>
+              <div className="border-t border-dashed border-border px-6 py-5 text-center sm:px-8">
+                <p className="text-sm text-muted-foreground">
+                  {isSignUp
+                    ? "Already have an account?"
+                    : "New to Creator's World?"}{" "}
+                  <Link
+                    className="font-medium text-foreground underline-offset-4 hover:underline"
+                    href={isSignUp ? "/sign-in" : "/sign-up"}
+                  >
+                    {isSignUp ? "Sign in" : "Create an account"}
+                  </Link>
+                </p>
+                <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                  Your account details are protected by Supabase authentication.
+                </p>
+              </div>
+          </section>
+        </div>
+      </section>
     </main>
   );
 }

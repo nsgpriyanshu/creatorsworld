@@ -20,9 +20,14 @@ redirect URL allow list:
 http://localhost:3001/auth/callback
 ```
 
-Add the deployed dashboard's `/auth/callback` URL there as well. New accounts
-store `name` and a public `role` (`creator` or `brand`) in Supabase Auth user
-metadata. Do not use user-editable metadata to authorize privileged actions.
+Add the deployed dashboard's `/auth/callback` URL there as well. Sign-up only
+collects a name, email, and password. A workspace owner assigns staff access
+by setting `app_metadata.dashboard_role` through trusted Supabase Auth Admin
+tooling. Supported roles are `owner`, `admin`, `engineer`, `support`, and
+`viewer`. The first owner must be provisioned by a Supabase project
+administrator. The dashboard checks this trusted metadata on the server and
+denies access when no supported role is assigned; never use `user_metadata`
+for authorization.
 
 The public welcome page is `/`. Signed-in users can access the protected
 dashboard at `/dashboard`; successful sign-in and email confirmation take

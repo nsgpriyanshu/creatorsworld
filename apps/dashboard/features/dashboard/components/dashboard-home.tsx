@@ -7,7 +7,7 @@ import {
   CardTitle,
 } from "@repo/ui/components/ui/card";
 import { SignOutButton } from "../../auth/components/sign-out-button";
-import { ThemeToggle } from "../../auth/components/theme-toggle";
+import { ThemeToggle } from "../../../components/global/theme-toggle";
 
 type DashboardHomeProps = {
   email: string;

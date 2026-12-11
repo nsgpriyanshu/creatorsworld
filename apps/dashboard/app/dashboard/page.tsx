@@ -1,7 +1,10 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AuthLoading } from "../../features/auth/components/auth-loading";
-import { getDashboardUser } from "../../features/auth/server/supabase";
+import {
+  getDashboardRole,
+  getDashboardUser,
+} from "../../features/auth/server/supabase";
 import DashboardHome from "../../features/dashboard/components/dashboard-home";
 
 async function DashboardPageContent() {
@@ -9,6 +12,10 @@ async function DashboardPageContent() {
 
   if (!user) {
     redirect("/sign-in");
+  }
+
+  if (!getDashboardRole(user)) {
+    redirect("/access-denied");
   }
 
   const metadataName = user.user_metadata.name;

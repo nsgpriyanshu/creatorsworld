@@ -4,15 +4,14 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { LogOut } from "lucide-react";
 import { Button } from "@repo/ui/components/ui/button";
+import { toast } from "@repo/ui/components/ui/sonner";
 import { createDashboardSupabaseBrowser } from "../lib/supabase-browser";
 
 export function SignOutButton() {
   const router = useRouter();
-  const [error, setError] = useState<string | null>(null);
   const [isSigningOut, setIsSigningOut] = useState(false);
 
   async function signOut() {
-    setError(null);
     setIsSigningOut(true);
 
     try {
@@ -20,14 +19,15 @@ export function SignOutButton() {
         await createDashboardSupabaseBrowser().auth.signOut();
 
       if (signOutError) {
-        setError(signOutError.message);
+        toast.error(signOutError.message);
         return;
       }
 
+      toast.success("Signed out.");
       router.replace("/sign-in");
       router.refresh();
     } catch (caughtError) {
-      setError(
+      toast.error(
         caughtError instanceof Error
           ? caughtError.message
           : "Unable to sign out. Please try again.",
@@ -48,11 +48,6 @@ export function SignOutButton() {
         <LogOut aria-hidden="true" />
         {isSigningOut ? "Signing out..." : "Sign out"}
       </Button>
-      {error && (
-        <p className="text-sm text-destructive" role="alert">
-          {error}
-        </p>
-      )}
     </div>
   );
 }
