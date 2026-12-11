@@ -102,7 +102,7 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
         }
 
         toast.success(
-          "Check your inbox for a confirmation link. After confirming, ask the workspace owner to assign your staff role before signing in.",
+          "Check your inbox for a confirmation link to activate your client account.",
         );
         return;
       }
@@ -236,7 +236,7 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
               </h2>
               <p className="mt-2 text-sm leading-6 text-muted-foreground">
                 {isSignUp
-                  ? "Create your account. A workspace owner assigns staff access."
+                  ? "Create a client account to access your Creator's World workspace."
                   : "Sign in to pick up where you left off."}
               </p>
             </div>

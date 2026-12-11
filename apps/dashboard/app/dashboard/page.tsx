@@ -1,10 +1,9 @@
 import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AuthLoading } from "../../features/auth/components/auth-loading";
-import {
-  getDashboardRole,
-  getDashboardUser,
-} from "../../features/auth/server/supabase";
+import { getDashboardUser } from "../../features/auth/server/supabase";
+import { getDashboardAccount } from "../../features/accounts/server/accounts";
+import ClientHome from "../../features/clients/components/client-home";
 import DashboardHome from "../../features/dashboard/components/dashboard-home";
 
 async function DashboardPageContent() {
@@ -14,16 +13,26 @@ async function DashboardPageContent() {
     redirect("/sign-in");
   }
 
-  if (!getDashboardRole(user)) {
+  const account = await getDashboardAccount(user.id);
+
+  if (!account || account.status !== "active") {
     redirect("/access-denied");
   }
 
-  const metadataName = user.user_metadata.name;
+  if (account.account_type === "client") {
+    return (
+      <ClientHome
+        email={account.email ?? user.email ?? ""}
+        name={account.full_name}
+      />
+    );
+  }
 
   return (
     <DashboardHome
-      email={user.email ?? ""}
-      name={typeof metadataName === "string" ? metadataName : null}
+      email={account.email ?? user.email ?? ""}
+      name={account.full_name}
+      role={account.account_type}
     />
   );
 }

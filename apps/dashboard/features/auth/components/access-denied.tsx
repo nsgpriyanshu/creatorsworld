@@ -16,15 +16,15 @@ export function AccessDenied() {
         <CardHeader className="gap-4">
           <Badge className="w-fit" variant="outline">
             <ShieldAlert aria-hidden="true" />
-            Staff access
+            Dashboard access
           </Badge>
           <div className="space-y-2">
             <CardTitle className="font-sans text-2xl font-semibold tracking-tight">
-              Access not assigned
+              Access unavailable
             </CardTitle>
             <CardDescription className="leading-6">
-              This dashboard is for approved staff. Ask the workspace owner to
-              assign your dashboard role.
+              Your account is not active for this dashboard. If you believe
+              this is a mistake, contact the workspace owner.
             </CardDescription>
           </div>
         </CardHeader>

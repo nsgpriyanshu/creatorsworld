@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { Badge } from "@repo/ui/components/ui/badge";
 import {
   Card,
@@ -8,13 +9,19 @@ import {
 } from "@repo/ui/components/ui/card";
 import { SignOutButton } from "../../auth/components/sign-out-button";
 import { ThemeToggle } from "../../../components/global/theme-toggle";
+import type { DashboardRole } from "../../accounts/lib/account-schema";
 
 type DashboardHomeProps = {
   email: string;
   name: string | null;
+  role: DashboardRole;
 };
 
-export default function DashboardHome({ email, name }: DashboardHomeProps) {
+export default function DashboardHome({
+  email,
+  name,
+  role,
+}: DashboardHomeProps) {
   return (
     <main className="min-h-screen bg-background px-4 py-8 text-foreground sm:px-6 lg:px-8">
       <div className="mx-auto flex w-full max-w-5xl flex-col gap-8">
@@ -42,7 +49,22 @@ export default function DashboardHome({ email, name }: DashboardHomeProps) {
             </CardDescription>
           </CardHeader>
           <CardContent>
-            <p className="text-sm text-muted-foreground">{email}</p>
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <p className="text-sm text-muted-foreground">{email}</p>
+                <p className="mt-2 text-xs text-muted-foreground">
+                  Staff role: <span className="capitalize">{role}</span>
+                </p>
+              </div>
+              {role === "owner" && (
+                <Link
+                  className="inline-flex h-9 items-center justify-center rounded-md border border-input bg-background px-3 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+                  href="/dashboard/team"
+                >
+                  Manage accounts
+                </Link>
+              )}
+            </div>
           </CardContent>
         </Card>
       </div>

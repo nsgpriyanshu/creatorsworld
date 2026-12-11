@@ -3,15 +3,15 @@ import { redirect } from "next/navigation";
 import { AuthLoading } from "../../features/auth/components/auth-loading";
 import { AuthForm } from "../../features/auth/components/auth-form";
 import { AccessDenied } from "../../features/auth/components/access-denied";
-import {
-  getDashboardRole,
-  getDashboardUser,
-} from "../../features/auth/server/supabase";
+import { getDashboardUser } from "../../features/auth/server/supabase";
+import { getDashboardAccount } from "../../features/accounts/server/accounts";
 
 async function SignUpPageContent() {
   const user = await getDashboardUser();
   if (user) {
-    if (getDashboardRole(user)) {
+    const account = await getDashboardAccount(user.id);
+
+    if (account?.status === "active") {
       redirect("/dashboard");
     }
 

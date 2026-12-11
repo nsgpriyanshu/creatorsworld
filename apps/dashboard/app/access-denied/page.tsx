@@ -2,10 +2,8 @@ import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { AuthLoading } from "../../features/auth/components/auth-loading";
 import { AccessDenied } from "../../features/auth/components/access-denied";
-import {
-  getDashboardRole,
-  getDashboardUser,
-} from "../../features/auth/server/supabase";
+import { getDashboardUser } from "../../features/auth/server/supabase";
+import { getDashboardAccount } from "../../features/accounts/server/accounts";
 
 async function AccessDeniedPageContent() {
   const user = await getDashboardUser();
@@ -14,7 +12,9 @@ async function AccessDeniedPageContent() {
     redirect("/sign-in");
   }
 
-  if (getDashboardRole(user)) {
+  const account = await getDashboardAccount(user.id);
+
+  if (account?.status === "active") {
     redirect("/dashboard");
   }
 
