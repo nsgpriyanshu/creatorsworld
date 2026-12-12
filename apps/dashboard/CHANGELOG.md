@@ -1,5 +1,15 @@
 # Dashboard Changelog
 
+## 0.3.0
+
+### Minor Changes
+
+- d75fd4e: Add Supabase-backed dashboard sign-in and account registration.
+
+### Patch Changes
+
+- d75fd4e: Update the ascii component
+
 ## 0.2.0
 
 ### Minor Changes
