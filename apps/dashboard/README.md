@@ -25,6 +25,10 @@ collects a name, email, and password. New registrations are created as client
 accounts by the database trigger in `migration/2026-12-11-dashboard-accounts.sql`.
 Apply that migration to the shared Supabase project before using the dashboard.
 The `migration/` directory is intentionally excluded from Git.
+Profile pictures use the existing `profile` Storage bucket. Its Storage
+policies must allow each signed-in user to read, upload, and update their own
+`{userId}/avatar` object. If avatar uploads fail with a Storage RLS error, run
+`migration/2026-12-12-profile-bucket-policies.sql` in the Supabase SQL Editor.
 
 The first Owner must be bootstrapped by a Supabase project administrator after
 the Owner has registered and confirmed their email. In the Supabase SQL Editor,

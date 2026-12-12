@@ -1,14 +1,8 @@
 import { z } from "zod";
 
-export const DASHBOARD_ROLES = [
-  "owner",
-  "admin",
-] as const;
+export const DASHBOARD_ROLES = ["owner", "admin"] as const;
 
-export const DASHBOARD_ACCOUNT_TYPES = [
-  ...DASHBOARD_ROLES,
-  "client",
-] as const;
+export const DASHBOARD_ACCOUNT_TYPES = [...DASHBOARD_ROLES, "client"] as const;
 
 export const dashboardAccountSchema = z.object({
   user_id: z.string().uuid(),
@@ -22,6 +16,5 @@ export const dashboardAccountSchema = z.object({
 });
 
 export type DashboardRole = (typeof DASHBOARD_ROLES)[number];
-export type DashboardAccountType =
-  (typeof DASHBOARD_ACCOUNT_TYPES)[number];
+export type DashboardAccountType = (typeof DASHBOARD_ACCOUNT_TYPES)[number];
 export type DashboardAccount = z.infer<typeof dashboardAccountSchema>;

@@ -246,168 +246,164 @@ export function AuthForm({ mode, initialError }: AuthFormProps) {
               noValidate
               onSubmit={handleSubmit}
             >
-                {isSignUp && (
-                  <>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium" htmlFor="name">
-                        Your name
-                      </label>
-                      <div className="relative">
-                        <UserRound
-                          aria-hidden="true"
-                          className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                        />
-                        <Input
-                          aria-describedby={
-                            fieldErrors.name ? "name-error" : undefined
-                          }
-                          aria-invalid={Boolean(fieldErrors.name)}
-                          autoComplete="name"
-                          className="h-11 pl-10"
-                          id="name"
-                          name="name"
-                          placeholder="Prakriti Lisaa"
-                        />
-                      </div>
-                      {fieldErrors.name && (
-                        <p
-                          className="text-xs text-destructive"
-                          id="name-error"
-                        >
-                          {fieldErrors.name}
-                        </p>
-                      )}
+              {isSignUp && (
+                <>
+                  <div className="space-y-2">
+                    <label className="text-sm font-medium" htmlFor="name">
+                      Your name
+                    </label>
+                    <div className="relative">
+                      <UserRound
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                      />
+                      <Input
+                        aria-describedby={
+                          fieldErrors.name ? "name-error" : undefined
+                        }
+                        aria-invalid={Boolean(fieldErrors.name)}
+                        autoComplete="name"
+                        className="h-11 pl-10"
+                        id="name"
+                        name="name"
+                        placeholder="Prakriti Lisaa"
+                      />
                     </div>
+                    {fieldErrors.name && (
+                      <p className="text-xs text-destructive" id="name-error">
+                        {fieldErrors.name}
+                      </p>
+                    )}
+                  </div>
+                </>
+              )}
 
+              <div className="space-y-2">
+                <label className="text-sm font-medium" htmlFor="email">
+                  Email address
+                </label>
+                <div className="relative">
+                  <Mail
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                  />
+                  <Input
+                    aria-describedby={
+                      fieldErrors.email ? "email-error" : undefined
+                    }
+                    aria-invalid={Boolean(fieldErrors.email)}
+                    autoComplete="email"
+                    className="h-11 pl-10"
+                    id="email"
+                    name="email"
+                    placeholder="prakritilisa@cw.com"
+                    type="email"
+                  />
+                </div>
+                {fieldErrors.email && (
+                  <p className="text-xs text-destructive" id="email-error">
+                    {fieldErrors.email}
+                  </p>
+                )}
+              </div>
+
+              <div className="space-y-2">
+                <label className="text-sm font-medium" htmlFor="password">
+                  Password
+                </label>
+                <div className="relative">
+                  <KeyRound
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                  />
+                  <Input
+                    aria-describedby={
+                      fieldErrors.password
+                        ? "password-error"
+                        : isSignUp
+                          ? "password-hint"
+                          : undefined
+                    }
+                    aria-invalid={Boolean(fieldErrors.password)}
+                    autoComplete={
+                      isSignUp ? "new-password" : "current-password"
+                    }
+                    className="h-11 pl-10 pr-12"
+                    id="password"
+                    name="password"
+                    placeholder={
+                      isSignUp ? "At least 8 characters" : "Your password"
+                    }
+                    type={showPassword ? "text" : "password"}
+                  />
+                  <button
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
+                    onClick={() => setShowPassword((visible) => !visible)}
+                    type="button"
+                  >
+                    {showPassword ? (
+                      <EyeOff aria-hidden="true" className="size-4" />
+                    ) : (
+                      <Eye aria-hidden="true" className="size-4" />
+                    )}
+                  </button>
+                </div>
+                {isSignUp && (
+                  <p
+                    className="text-xs text-muted-foreground"
+                    id="password-hint"
+                  >
+                    Use at least 8 characters.
+                  </p>
+                )}
+                {fieldErrors.password && (
+                  <p className="text-xs text-destructive" id="password-error">
+                    {fieldErrors.password}
+                  </p>
+                )}
+              </div>
+
+              <Button
+                className="h-11 w-full rounded-4xl text-sm"
+                disabled={isSubmitting}
+                type="submit"
+              >
+                {isSubmitting ? (
+                  <>
+                    <LoaderCircle
+                      aria-hidden="true"
+                      className="size-4 animate-spin"
+                    />
+                    {isSignUp ? "Creating account..." : "Signing in..."}
+                  </>
+                ) : (
+                  <>
+                    {isSignUp ? "Create account" : "Sign in"}
+                    <ArrowRight aria-hidden="true" className="size-4" />
                   </>
                 )}
+              </Button>
+            </form>
 
-                <div className="space-y-2">
-                  <label className="text-sm font-medium" htmlFor="email">
-                    Email address
-                  </label>
-                  <div className="relative">
-                    <Mail
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                    />
-                    <Input
-                      aria-describedby={
-                        fieldErrors.email ? "email-error" : undefined
-                      }
-                      aria-invalid={Boolean(fieldErrors.email)}
-                      autoComplete="email"
-                      className="h-11 pl-10"
-                      id="email"
-                      name="email"
-                      placeholder="prakritilisa@cw.com"
-                      type="email"
-                    />
-                  </div>
-                  {fieldErrors.email && (
-                    <p className="text-xs text-destructive" id="email-error">
-                      {fieldErrors.email}
-                    </p>
-                  )}
-                </div>
-
-                <div className="space-y-2">
-                  <label className="text-sm font-medium" htmlFor="password">
-                    Password
-                  </label>
-                  <div className="relative">
-                    <KeyRound
-                      aria-hidden="true"
-                      className="pointer-events-none absolute left-3.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
-                    />
-                    <Input
-                      aria-describedby={
-                        fieldErrors.password
-                          ? "password-error"
-                          : isSignUp
-                            ? "password-hint"
-                            : undefined
-                      }
-                      aria-invalid={Boolean(fieldErrors.password)}
-                      autoComplete={
-                        isSignUp ? "new-password" : "current-password"
-                      }
-                      className="h-11 pl-10 pr-12"
-                      id="password"
-                      name="password"
-                      placeholder={
-                        isSignUp ? "At least 8 characters" : "Your password"
-                      }
-                      type={showPassword ? "text" : "password"}
-                    />
-                    <button
-                      aria-label={
-                        showPassword ? "Hide password" : "Show password"
-                      }
-                      className="absolute right-2 top-1/2 flex size-8 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-[3px] focus-visible:ring-ring/50"
-                      onClick={() => setShowPassword((visible) => !visible)}
-                      type="button"
-                    >
-                      {showPassword ? (
-                        <EyeOff aria-hidden="true" className="size-4" />
-                      ) : (
-                        <Eye aria-hidden="true" className="size-4" />
-                      )}
-                    </button>
-                  </div>
-                  {isSignUp && (
-                    <p className="text-xs text-muted-foreground" id="password-hint">
-                      Use at least 8 characters.
-                    </p>
-                  )}
-                  {fieldErrors.password && (
-                    <p
-                      className="text-xs text-destructive"
-                      id="password-error"
-                    >
-                      {fieldErrors.password}
-                    </p>
-                  )}
-                </div>
-
-                <Button
-                  className="h-11 w-full rounded-4xl text-sm"
-                  disabled={isSubmitting}
-                  type="submit"
+            <div className="border-t border-dashed border-border px-6 py-5 text-center sm:px-8">
+              <p className="text-sm text-muted-foreground">
+                {isSignUp
+                  ? "Already have an account?"
+                  : "New to Creator's World?"}{" "}
+                <Link
+                  className="font-medium text-foreground underline-offset-4 hover:underline"
+                  href={isSignUp ? "/sign-in" : "/sign-up"}
                 >
-                  {isSubmitting ? (
-                    <>
-                      <LoaderCircle
-                        aria-hidden="true"
-                        className="size-4 animate-spin"
-                      />
-                      {isSignUp ? "Creating account..." : "Signing in..."}
-                    </>
-                  ) : (
-                    <>
-                      {isSignUp ? "Create account" : "Sign in"}
-                      <ArrowRight aria-hidden="true" className="size-4" />
-                    </>
-                  )}
-                </Button>
-              </form>
-
-              <div className="border-t border-dashed border-border px-6 py-5 text-center sm:px-8">
-                <p className="text-sm text-muted-foreground">
-                  {isSignUp
-                    ? "Already have an account?"
-                    : "New to Creator's World?"}{" "}
-                  <Link
-                    className="font-medium text-foreground underline-offset-4 hover:underline"
-                    href={isSignUp ? "/sign-in" : "/sign-up"}
-                  >
-                    {isSignUp ? "Sign in" : "Create an account"}
-                  </Link>
-                </p>
-                <p className="mt-3 text-xs leading-5 text-muted-foreground">
-                  Your account details are protected by Supabase authentication.
-                </p>
-              </div>
+                  {isSignUp ? "Sign in" : "Create an account"}
+                </Link>
+              </p>
+              <p className="mt-3 text-xs leading-5 text-muted-foreground">
+                Your account details are protected by Supabase authentication.
+              </p>
+            </div>
           </section>
         </div>
       </section>

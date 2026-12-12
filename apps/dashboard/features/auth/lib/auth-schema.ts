@@ -20,9 +20,7 @@ export const signUpSchema = z.object({
     .min(2, "Name must be at least 2 characters.")
     .max(80, "Name must be 80 characters or fewer."),
   email: emailSchema,
-  password: z
-    .string()
-    .min(8, "Password must be at least 8 characters."),
+  password: z.string().min(8, "Password must be at least 8 characters."),
 });
 
 export type SignInFormValues = z.infer<typeof signInSchema>;

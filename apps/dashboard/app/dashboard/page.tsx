@@ -3,6 +3,8 @@ import { redirect } from "next/navigation";
 import { AuthLoading } from "../../features/auth/components/auth-loading";
 import { getDashboardUser } from "../../features/auth/server/supabase";
 import { getDashboardAccount } from "../../features/accounts/server/accounts";
+import { getDashboardAvatarUrl } from "../../features/accounts/server/profile";
+import { DashboardShell } from "../../features/dashboard/components/dashboard-shell";
 import ClientHome from "../../features/clients/components/client-home";
 import DashboardHome from "../../features/dashboard/components/dashboard-home";
 
@@ -19,21 +21,38 @@ async function DashboardPageContent() {
     redirect("/access-denied");
   }
 
+  const avatarUrl = await getDashboardAvatarUrl(
+    user.id,
+    user.user_metadata.avatar_path,
+  );
+
   if (account.account_type === "client") {
     return (
-      <ClientHome
+      <DashboardShell
+        avatarUrl={avatarUrl}
         email={account.email ?? user.email ?? ""}
         name={account.full_name}
-      />
+        pageTitle="Overview"
+        role="client"
+      >
+        <ClientHome
+          email={account.email ?? user.email ?? ""}
+          name={account.full_name}
+        />
+      </DashboardShell>
     );
   }
 
   return (
-    <DashboardHome
+    <DashboardShell
+      avatarUrl={avatarUrl}
       email={account.email ?? user.email ?? ""}
       name={account.full_name}
+      pageTitle="Overview"
       role={account.account_type}
-    />
+    >
+      <DashboardHome name={account.full_name} role={account.account_type} />
+    </DashboardShell>
   );
 }
 

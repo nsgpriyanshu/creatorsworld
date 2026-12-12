@@ -1,5 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BadgeCheck, SparklesIcon } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  BadgeCheck,
+  SparklesIcon,
+} from "lucide-react";
 import GradientASCII from "@repo/ui/components/ui/gradient-ascii";
 import { Badge } from "@repo/ui/components/ui/badge";
 import { Button } from "@repo/ui/components/ui/button";
@@ -44,7 +49,7 @@ export function WelcomePage() {
             >
               <GradientASCII
                 className="h-full w-full"
-                colors={["#9f1239","#f43f5e","#fda4af","#fff1f2"]}
+                colors={["#9f1239", "#f43f5e", "#fda4af", "#fff1f2"]}
                 shape="horizon"
                 characters=" =+xX0S8#@"
                 cellSize={18}
@@ -113,8 +118,8 @@ export function WelcomePage() {
                 </Button>
 
                 <div className="mt-4 flex items-center justify-center gap-2 border-t border-dashed border-border pt-5 text-sm text-muted-foreground">
-                  <BadgeCheck aria-hidden="true" className="size-4 shrink-0" />
-                  A place for creators world's members! 
+                  <BadgeCheck aria-hidden="true" className="size-4 shrink-0" />A
+                  place for creators world's members!
                 </div>
               </div>
             </div>

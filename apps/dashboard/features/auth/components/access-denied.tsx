@@ -23,8 +23,8 @@ export function AccessDenied() {
               Access unavailable
             </CardTitle>
             <CardDescription className="leading-6">
-              Your account is not active for this dashboard. If you believe
-              this is a mistake, contact the workspace owner.
+              Your account is not active for this dashboard. If you believe this
+              is a mistake, contact the workspace owner.
             </CardDescription>
           </div>
         </CardHeader>

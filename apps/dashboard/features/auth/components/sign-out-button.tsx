@@ -40,6 +40,7 @@ export function SignOutButton() {
   return (
     <div className="flex flex-col items-end gap-2">
       <Button
+        className="border-red-600/20 bg-red-600/5 text-red-700 hover:bg-red-600/10 hover:text-red-800 dark:text-red-300 dark:hover:text-red-200"
         disabled={isSigningOut}
         onClick={signOut}
         type="button"

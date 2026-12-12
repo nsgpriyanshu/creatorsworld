@@ -53,10 +53,15 @@ export function StaffAccessManager({
   const [savingUserId, setSavingUserId] = useState<string | null>(null);
 
   function updateDraft(userId: string, changes: Partial<StaffAccessDraft>) {
-    setDrafts((current) => ({
-      ...current,
-      [userId]: { ...current[userId], ...changes },
-    }));
+    setDrafts((current) => {
+      const currentDraft = current[userId];
+      if (!currentDraft) return current;
+
+      return {
+        ...current,
+        [userId]: { ...currentDraft, ...changes },
+      };
+    });
   }
 
   async function saveAccount(userId: string) {
@@ -97,9 +102,7 @@ export function StaffAccessManager({
       }
 
       setAccounts((current) =>
-        current.map((item) =>
-          item.user_id === userId ? account.data : item,
-        ),
+        current.map((item) => (item.user_id === userId ? account.data : item)),
       );
       setDrafts((current) => ({
         ...current,
@@ -134,6 +137,8 @@ export function StaffAccessManager({
         <tbody className="divide-y divide-dashed divide-border">
           {accounts.map((account) => {
             const draft = drafts[account.user_id];
+            if (!draft) return null;
+
             const isSelf = account.user_id === ownerId;
             const isSaving = savingUserId === account.user_id;
             const isChanged =
