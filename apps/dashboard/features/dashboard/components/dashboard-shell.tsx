@@ -7,10 +7,13 @@ import { usePathname } from "next/navigation";
 import {
   ChevronRight,
   CreditCard,
+  FileText,
   Globe2,
+  Inbox,
   LayoutDashboard,
   Menu,
   Settings,
+  ShoppingBag,
   UsersRound,
   X,
 } from "lucide-react";
@@ -76,7 +79,17 @@ export function DashboardShell({
           { href: "/dashboard#websites", label: "Websites", icon: Globe2 },
           { href: "/dashboard#billing", label: "Billing", icon: CreditCard },
         ]
-      : []),
+      : [
+          { href: "/dashboard#orders", label: "Orders", icon: ShoppingBag },
+          { href: "/dashboard#leads", label: "Leads", icon: Inbox },
+          {
+            href: "/dashboard#clients",
+            label: "Clients & Sites",
+            icon: Globe2,
+          },
+          { href: "/dashboard#billing", label: "Billing", icon: CreditCard },
+          { href: "/dashboard/content", label: "Content", icon: FileText },
+        ]),
     ...(role === "owner"
       ? [
           {
@@ -89,7 +102,7 @@ export function DashboardShell({
     { href: "/dashboard/settings", label: "Account settings", icon: Settings },
   ];
 
-  function renderNavigation(mobile = false) {
+  function renderNavigation() {
     return (
       <nav aria-label="Main navigation" className="space-y-1">
         {navigation.map(({ href, label, icon: Icon }) => {
@@ -111,7 +124,8 @@ export function DashboardShell({
               href={href}
               key={href}
               onClick={() => {
-                if (mobile) setMobileNavOpen(false);
+                setCurrentHash(targetHash ? `#${targetHash}` : "");
+                setMobileNavOpen(false);
               }}
             >
               <Icon aria-hidden="true" className="size-4 shrink-0" />

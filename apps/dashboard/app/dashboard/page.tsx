@@ -5,6 +5,7 @@ import { getDashboardUser } from "../../features/auth/server/supabase";
 import { getDashboardAccount } from "../../features/accounts/server/accounts";
 import { getDashboardAvatarUrl } from "../../features/accounts/server/profile";
 import { DashboardShell } from "../../features/dashboard/components/dashboard-shell";
+import { getCompanyOverviewData } from "../../features/dashboard/server/company-overview";
 import ClientHome from "../../features/clients/components/client-home";
 import DashboardHome from "../../features/dashboard/components/dashboard-home";
 
@@ -43,6 +44,8 @@ async function DashboardPageContent() {
     );
   }
 
+  const companyData = await getCompanyOverviewData();
+
   return (
     <DashboardShell
       avatarUrl={avatarUrl}
@@ -51,7 +54,11 @@ async function DashboardPageContent() {
       pageTitle="Overview"
       role={account.account_type}
     >
-      <DashboardHome name={account.full_name} role={account.account_type} />
+      <DashboardHome
+        data={companyData}
+        name={account.full_name}
+        role={account.account_type}
+      />
     </DashboardShell>
   );
 }

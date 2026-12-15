@@ -119,7 +119,7 @@ export function WelcomePage() {
 
                 <div className="mt-4 flex items-center justify-center gap-2 border-t border-dashed border-border pt-5 text-sm text-muted-foreground">
                   <BadgeCheck aria-hidden="true" className="size-4 shrink-0" />A
-                  place for creators world's members!
+                  place for creators world&apos;s members!
                 </div>
               </div>
             </div>
