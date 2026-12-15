@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { UsersRound } from "lucide-react";
 import { Badge } from "@repo/ui/components/ui/badge";
@@ -16,8 +17,9 @@ import {
 import { getDashboardAvatarUrl } from "../../../features/accounts/server/profile";
 import { getDashboardUser } from "../../../features/auth/server/supabase";
 import { StaffAccessManager } from "../../../features/staff/components/staff-access-manager";
+import { AuthLoading } from "../../../features/auth/components/auth-loading";
 
-export default async function TeamManagementPage() {
+async function TeamManagementPageContent() {
   const user = await getDashboardUser();
 
   if (!user) {
@@ -76,5 +78,13 @@ export default async function TeamManagementPage() {
         </Card>
       </div>
     </DashboardShell>
+  );
+}
+
+export default function TeamManagementPage() {
+  return (
+    <Suspense fallback={<AuthLoading />}>
+      <TeamManagementPageContent />
+    </Suspense>
   );
 }

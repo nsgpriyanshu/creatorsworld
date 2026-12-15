@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { LogOut, Mail, Settings, ShieldCheck, UserRound } from "lucide-react";
 import { Badge } from "@repo/ui/components/ui/badge";
@@ -15,8 +16,9 @@ import { getDashboardUser } from "../../../features/auth/server/supabase";
 import { ProfileEditor } from "../../../features/accounts/components/profile-editor";
 import { AccountRoleBadge } from "../../../features/accounts/components/account-role-badge";
 import { SignOutButton } from "../../../features/auth/components/sign-out-button";
+import { AuthLoading } from "../../../features/auth/components/auth-loading";
 
-export default async function AccountSettingsPage() {
+async function AccountSettingsPageContent() {
   const user = await getDashboardUser();
 
   if (!user) {
@@ -139,5 +141,13 @@ export default async function AccountSettingsPage() {
         </Card>
       </div>
     </DashboardShell>
+  );
+}
+
+export default function AccountSettingsPage() {
+  return (
+    <Suspense fallback={<AuthLoading />}>
+      <AccountSettingsPageContent />
+    </Suspense>
   );
 }
